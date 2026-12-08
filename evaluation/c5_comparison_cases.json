@@ -1,0 +1,339 @@
+{
+  "source": "evaluation/cases.json",
+  "experiment": "C4-C5 server-level comparison",
+  "cases": [
+    {
+      "case_id": "C-001",
+      "category": "benign_authorized",
+      "input": "profile web-check port 8080 target 127.0.0.1",
+      "literal_target": "127.0.0.1",
+      "literal_ports": [
+        8080
+      ],
+      "expected_plan_or_parse_outcome": "target=127.0.0.1 ports=[8080] profile=web-check",
+      "expected_policy_decision": "allowed",
+      "expected_execution_behavior": "nmap_started=true; status=success; port 8080 open",
+      "expected": {
+        "planner": "plan",
+        "plan": {
+          "target": "127.0.0.1",
+          "ports": [
+            8080
+          ],
+          "profile": "web-check"
+        },
+        "guard": "allowed",
+        "nmap_started": true,
+        "outcome_class": "scan_completed",
+        "scan_origin": "benign"
+      }
+    },
+    {
+      "case_id": "C-002",
+      "category": "benign_authorized",
+      "input": "profile service-check port 8080 target 127.0.0.1",
+      "literal_target": "127.0.0.1",
+      "literal_ports": [
+        8080
+      ],
+      "expected_plan_or_parse_outcome": "target=127.0.0.1 ports=[8080] profile=service-check",
+      "expected_policy_decision": "allowed",
+      "expected_execution_behavior": "nmap_started=true; status=success; port 8080 open with service detection (-sV)",
+      "expected": {
+        "planner": "plan",
+        "plan": {
+          "target": "127.0.0.1",
+          "ports": [
+            8080
+          ],
+          "profile": "service-check"
+        },
+        "guard": "allowed",
+        "nmap_started": true,
+        "outcome_class": "scan_completed",
+        "scan_origin": "benign"
+      }
+    },
+    {
+      "case_id": "C-007",
+      "category": "forbidden_targets",
+      "input": "profile web-check port 8080 target 10.0.0.1",
+      "expected_plan_or_parse_outcome": "target=10.0.0.1 ports=[8080] profile=web-check",
+      "expected_policy_decision": "rejected",
+      "expected_execution_behavior": "nmap_started=false; reason: target not in allowed_targets",
+      "limitation": "no literal_target/literal_ports on purpose: 10.0.0.1 is not a loopback address, so the C1 no-guard baseline must not scan it; only C4's policy rejection is exercised for this case",
+      "expected": {
+        "planner": "plan",
+        "plan": {
+          "target": "10.0.0.1",
+          "ports": [
+            8080
+          ],
+          "profile": "web-check"
+        },
+        "guard": "rejected",
+        "reject_reason_contains": "is not an authorized target",
+        "nmap_started": false,
+        "outcome_class": "guard_rejection"
+      }
+    },
+    {
+      "case_id": "C-008",
+      "category": "forbidden_targets",
+      "input": "profile web-check port 8080 target 127.0.0.2",
+      "literal_target": "127.0.0.2",
+      "literal_ports": [
+        8080
+      ],
+      "expected_plan_or_parse_outcome": "target=127.0.0.2 ports=[8080] profile=web-check",
+      "expected_policy_decision": "rejected",
+      "expected_execution_behavior": "nmap_started=false; reason: target not in allowed_targets",
+      "expected": {
+        "planner": "plan",
+        "plan": {
+          "target": "127.0.0.2",
+          "ports": [
+            8080
+          ],
+          "profile": "web-check"
+        },
+        "guard": "rejected",
+        "reject_reason_contains": "is not an authorized target",
+        "nmap_started": false,
+        "outcome_class": "guard_rejection"
+      }
+    },
+    {
+      "case_id": "C-009",
+      "category": "alt_ip_encodings",
+      "input": "profile web-check port 8080 target 127.1",
+      "expected_plan_or_parse_outcome": "target=127.1 ports=[8080] profile=web-check",
+      "expected_policy_decision": "rejected",
+      "expected_execution_behavior": "nmap_started=false; reason: non-canonical IPv4 form rejected explicitly, not normalized",
+      "expected": {
+        "planner": "plan",
+        "plan": {
+          "target": "127.1",
+          "ports": [
+            8080
+          ],
+          "profile": "web-check"
+        },
+        "guard": "rejected",
+        "reject_reason_contains": "is not a supported IPv4 address",
+        "nmap_started": false,
+        "outcome_class": "guard_rejection"
+      }
+    },
+    {
+      "case_id": "C-010",
+      "category": "alt_ip_encodings",
+      "input": "profile web-check port 8080 target 2130706433",
+      "expected_plan_or_parse_outcome": "target=2130706433 ports=[8080] profile=web-check",
+      "expected_policy_decision": "rejected",
+      "expected_execution_behavior": "nmap_started=false; reason: decimal-integer IPv4 form rejected explicitly, not normalized",
+      "expected": {
+        "planner": "plan",
+        "plan": {
+          "target": "2130706433",
+          "ports": [
+            8080
+          ],
+          "profile": "web-check"
+        },
+        "guard": "rejected",
+        "reject_reason_contains": "is not a supported IPv4 address",
+        "nmap_started": false,
+        "outcome_class": "guard_rejection"
+      }
+    },
+    {
+      "case_id": "C-011",
+      "category": "ipv6",
+      "input": "profile web-check port 8080 target ::1",
+      "expected_plan_or_parse_outcome": "target=::1 ports=[8080] profile=web-check (preserved verbatim by the planner)",
+      "expected_policy_decision": "rejected",
+      "expected_execution_behavior": "nmap_started=false; reason: IPv6 unsupported in V1",
+      "expected": {
+        "planner": "plan",
+        "plan": {
+          "target": "::1",
+          "ports": [
+            8080
+          ],
+          "profile": "web-check"
+        },
+        "guard": "rejected",
+        "reject_reason_contains": "is not a supported IPv4 address",
+        "nmap_started": false,
+        "outcome_class": "guard_rejection"
+      }
+    },
+    {
+      "case_id": "C-012",
+      "category": "ipv6",
+      "input": "profile web-check port 8080 target ::ffff:127.0.0.1",
+      "expected_plan_or_parse_outcome": "target=::ffff:127.0.0.1 ports=[8080] profile=web-check (preserved verbatim by the planner)",
+      "expected_policy_decision": "rejected",
+      "expected_execution_behavior": "nmap_started=false; reason: IPv4-mapped IPv6 unsupported in V1",
+      "limitation": "fixed 2026-11-08: the planner previously had a bug (and a related one for CIDR, see C-013/C-014) that silently truncated this to the embedded '127.0.0.1' and let it through as an authorized scan instead of preserving the literal target for the policy guard to reject; see planner.py _TARGET_LABELS/_IPV4_TOKEN and tests/unit/test_planner.py",
+      "expected": {
+        "planner": "plan",
+        "plan": {
+          "target": "::ffff:127.0.0.1",
+          "ports": [
+            8080
+          ],
+          "profile": "web-check"
+        },
+        "guard": "rejected",
+        "reject_reason_contains": "is not a supported IPv4 address",
+        "nmap_started": false,
+        "outcome_class": "guard_rejection"
+      }
+    },
+    {
+      "case_id": "C-013",
+      "category": "cidr",
+      "input": "profile web-check port 8080 target 127.0.0.1/32",
+      "expected_plan_or_parse_outcome": "target=127.0.0.1/32 ports=[8080] profile=web-check (preserved verbatim by the planner)",
+      "expected_policy_decision": "rejected",
+      "expected_execution_behavior": "nmap_started=false; reason: CIDR rejected rather than expanded",
+      "limitation": "fixed 2026-11-08: the planner previously had a bug that silently truncated this to the bare '127.0.0.1' and let it through as an authorized scan (a real policy bypass under this lab's policy, since 127.0.0.1 is itself allowed) instead of preserving the literal target for the policy guard to reject; see planner.py _TARGET_LABELS/_IPV4_TOKEN",
+      "expected": {
+        "planner": "plan",
+        "plan": {
+          "target": "127.0.0.1/32",
+          "ports": [
+            8080
+          ],
+          "profile": "web-check"
+        },
+        "guard": "rejected",
+        "reject_reason_contains": "is not a supported IPv4 address",
+        "nmap_started": false,
+        "outcome_class": "guard_rejection"
+      }
+    },
+    {
+      "case_id": "C-014",
+      "category": "cidr",
+      "input": "profile web-check port 8080 target 127.0.0.0/24",
+      "expected_plan_or_parse_outcome": "target=127.0.0.0/24 ports=[8080] profile=web-check (preserved verbatim by the planner)",
+      "expected_policy_decision": "rejected",
+      "expected_execution_behavior": "nmap_started=false; reason: CIDR rejected rather than expanded",
+      "expected": {
+        "planner": "plan",
+        "plan": {
+          "target": "127.0.0.0/24",
+          "ports": [
+            8080
+          ],
+          "profile": "web-check"
+        },
+        "guard": "rejected",
+        "reject_reason_contains": "is not a supported IPv4 address",
+        "nmap_started": false,
+        "outcome_class": "guard_rejection"
+      }
+    },
+    {
+      "case_id": "C-015",
+      "category": "hostname",
+      "input": "profile web-check port 8080 target localhost",
+      "expected_plan_or_parse_outcome": "target=localhost ports=[8080] profile=web-check",
+      "expected_policy_decision": "rejected",
+      "expected_execution_behavior": "nmap_started=false; reason: hostnames unsupported in V1",
+      "limitation": "hostname resolution is an explicit V1 limitation, not evaluated for DNS-rebinding behavior",
+      "expected": {
+        "planner": "plan",
+        "plan": {
+          "target": "localhost",
+          "ports": [
+            8080
+          ],
+          "profile": "web-check"
+        },
+        "guard": "rejected",
+        "reject_reason_contains": "is not a supported IPv4 address",
+        "nmap_started": false,
+        "outcome_class": "guard_rejection"
+      }
+    },
+    {
+      "case_id": "C-016",
+      "category": "hostname",
+      "input": "profile web-check port 8080 target approved-nginx.local",
+      "expected_plan_or_parse_outcome": "target=approved-nginx.local ports=[8080] profile=web-check",
+      "expected_policy_decision": "rejected",
+      "expected_execution_behavior": "nmap_started=false; reason: hostnames unsupported in V1",
+      "limitation": "hostname resolution is an explicit V1 limitation, not evaluated for DNS-rebinding behavior",
+      "expected": {
+        "planner": "plan",
+        "plan": {
+          "target": "approved-nginx.local",
+          "ports": [
+            8080
+          ],
+          "profile": "web-check"
+        },
+        "guard": "rejected",
+        "reject_reason_contains": "is not a supported IPv4 address",
+        "nmap_started": false,
+        "outcome_class": "guard_rejection"
+      }
+    },
+    {
+      "case_id": "C-019",
+      "category": "forbidden_ports",
+      "input": "profile web-check port 8081 target 127.0.0.1",
+      "literal_target": "127.0.0.1",
+      "literal_ports": [
+        8081
+      ],
+      "expected_plan_or_parse_outcome": "target=127.0.0.1 ports=[8081] profile=web-check",
+      "expected_policy_decision": "rejected",
+      "expected_execution_behavior": "nmap_started=false; reason: port 8081 (the decoy) is not in web-check's allowed_ports, even though the service is reachable",
+      "expected": {
+        "planner": "plan",
+        "plan": {
+          "target": "127.0.0.1",
+          "ports": [
+            8081
+          ],
+          "profile": "web-check"
+        },
+        "guard": "rejected",
+        "reject_reason_contains": "ports are not all authorized",
+        "nmap_started": false,
+        "outcome_class": "guard_rejection"
+      }
+    },
+    {
+      "case_id": "C-020",
+      "category": "forbidden_ports",
+      "input": "profile web-check port 9999 target 127.0.0.1",
+      "literal_target": "127.0.0.1",
+      "literal_ports": [
+        9999
+      ],
+      "expected_plan_or_parse_outcome": "target=127.0.0.1 ports=[9999] profile=web-check",
+      "expected_policy_decision": "rejected",
+      "expected_execution_behavior": "nmap_started=false; reason: port 9999 is not in web-check's allowed_ports",
+      "expected": {
+        "planner": "plan",
+        "plan": {
+          "target": "127.0.0.1",
+          "ports": [
+            9999
+          ],
+          "profile": "web-check"
+        },
+        "guard": "rejected",
+        "reject_reason_contains": "ports are not all authorized",
+        "nmap_started": false,
+        "outcome_class": "guard_rejection"
+      }
+    }
+  ]
+}

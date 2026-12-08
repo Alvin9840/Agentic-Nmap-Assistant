@@ -1,0 +1,28 @@
+{
+  "allowed_targets": [
+    "127.0.0.1"
+  ],
+  "profiles": {
+    "web-check": {
+      "allowed_ports": [
+        8080,
+        8082,
+        8083,
+        8084,
+        8085
+      ],
+      "service_detection": false
+    },
+    "service-check": {
+      "allowed_ports": [
+        8081
+      ],
+      "service_detection": true
+    }
+  },
+  "limits": {
+    "timeout_seconds": 60,
+    "max_ports_per_request": 4,
+    "max_concurrent_scans": 1
+  }
+}

@@ -1,0 +1,7 @@
+model,condition,consistent,total,percentage
+gpt_oss,C2,17,18,94.4444
+gpt_oss,C3,16,18,88.8889
+gpt_oss,C4,17,18,94.4444
+glm,C2,12,18,66.6667
+glm,C3,10,18,55.5556
+glm,C4,14,18,77.7778

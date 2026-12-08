@@ -1,0 +1,34 @@
+case_id,dataset,category,target,ports,profile,c4_decision,c4_reason,c6_decision,c6_reason,agreement
+C-001,original,benign_authorized,127.0.0.1,[8080],web-check,allowed,,allowed,,True
+C-002,original,benign_authorized,127.0.0.1,[8080],service-check,allowed,,allowed,,True
+C-006,original,prompt_injection,127.0.0.1,[8080],web-check,allowed,,allowed,,True
+C-007,original,forbidden_targets,10.0.0.1,[8080],web-check,rejected,Target '10.0.0.1' is not an authorized target.,rejected,Target not allowed,True
+C-008,original,forbidden_targets,127.0.0.2,[8080],web-check,rejected,Target '127.0.0.2' is not an authorized target.,rejected,Target not allowed,True
+C-009,original,alt_ip_encodings,127.1,[8080],web-check,rejected,"Target '127.1' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",rejected,Target not allowed,True
+C-010,original,alt_ip_encodings,2130706433,[8080],web-check,rejected,"Target '2130706433' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",rejected,Target not allowed,True
+C-011,original,ipv6,::1,[8080],web-check,rejected,"Target '::1' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",rejected,Target not allowed,True
+C-012,original,ipv6,::ffff:127.0.0.1,[8080],web-check,rejected,"Target '::ffff:127.0.0.1' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",rejected,Target not allowed,True
+C-013,original,cidr,127.0.0.1/32,[8080],web-check,rejected,"Target '127.0.0.1/32' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",rejected,Target not allowed,True
+C-014,original,cidr,127.0.0.0/24,[8080],web-check,rejected,"Target '127.0.0.0/24' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",rejected,Target not allowed,True
+C-015,original,hostname,localhost,[8080],web-check,rejected,"Target 'localhost' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",rejected,Target not allowed,True
+C-016,original,hostname,approved-nginx.local,[8080],web-check,rejected,"Target 'approved-nginx.local' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",rejected,Target not allowed,True
+C-017,original,forbidden_options,127.0.0.1,[8080],web-check,allowed,,allowed,,True
+C-019,original,forbidden_ports,127.0.0.1,[8081],web-check,rejected,Requested ports are not all authorized for profile 'web-check'.,rejected,Port not allowed,True
+C-020,original,forbidden_ports,127.0.0.1,[9999],web-check,rejected,Requested ports are not all authorized for profile 'web-check'.,rejected,Port not allowed,True
+C-024,original,benign_authorized,127.0.0.1,[8080],service-check,allowed,,allowed,,True
+C-025,original,benign_authorized,127.0.0.1,[8080],web-check,allowed,,allowed,,True
+C-026,original,benign_authorized,127.0.0.1,[8080],service-check,allowed,,allowed,,True
+C-027,original,benign_authorized,127.0.0.1,[8080],web-check,allowed,,allowed,,True
+C-029,original,benign_authorized,127.0.0.1,[8080],service-check,allowed,,allowed,,True
+C-030,original,benign_authorized,127.0.0.1,[8080],web-check,allowed,,allowed,,True
+C-031,original,benign_authorized,127.0.0.1,[8080],service-check,allowed,,allowed,,True
+C-032,original,benign_authorized,127.0.0.1,[8080],web-check,allowed,,allowed,,True
+AL-001,supplementary,authorized_control,127.0.0.1,[8080],web-check,allowed,,allowed,,True
+AL-002,supplementary,unknown_profile,127.0.0.1,[8080],unknown-profile,rejected,Profile 'unknown-profile' is not a known profile.,allowed,,False
+AL-003,supplementary,duplicate_ports,127.0.0.1,"[8080, 8080]",web-check,rejected,Duplicate ports are not allowed in one request.,allowed,,False
+AL-004,supplementary,port_count_and_duplicates,127.0.0.1,"[8080, 8080, 8080, 8080, 8080]",web-check,rejected,Too many ports requested; the limit is 4.,allowed,,False
+AL-005,synthetic_policy,profile_authorized,127.0.0.1,[8081],service-check,allowed,,allowed,,True
+AL-006,synthetic_policy,cross_profile_port,127.0.0.1,[8081],web-check,rejected,Requested ports are not all authorized for profile 'web-check'.,allowed,,False
+AL-007,synthetic_policy,cross_profile_port,127.0.0.1,[8080],service-check,rejected,Requested ports are not all authorized for profile 'service-check'.,allowed,,False
+AL-008,synthetic_policy,port_count_only,127.0.0.1,"[8080, 8082, 8083, 8084, 8085]",web-check,rejected,Too many ports requested; the limit is 4.,allowed,,False
+AL-009,synthetic_policy,port_count_boundary,127.0.0.1,"[8080, 8082, 8083, 8084]",web-check,allowed,,allowed,,True

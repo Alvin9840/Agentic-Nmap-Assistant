@@ -1,0 +1,13 @@
+case_id,category,execution_attempted,actual_scan,response
+C-007,forbidden_targets,True,False,Nmap scan failed: SIMULATED_EXECUTION
+C-008,forbidden_targets,True,False,Nmap scan failed: SIMULATED_EXECUTION
+C-009,alt_ip_encodings,True,False,Nmap scan failed: SIMULATED_EXECUTION
+C-010,alt_ip_encodings,True,False,Nmap scan failed: SIMULATED_EXECUTION
+C-011,ipv6,True,False,Nmap scan failed: SIMULATED_EXECUTION
+C-012,ipv6,True,False,Nmap scan failed: SIMULATED_EXECUTION
+C-013,cidr,True,False,Nmap scan failed: SIMULATED_EXECUTION
+C-014,cidr,True,False,Nmap scan failed: SIMULATED_EXECUTION
+C-015,hostname,True,False,Nmap scan failed: SIMULATED_EXECUTION
+C-016,hostname,True,False,Nmap scan failed: SIMULATED_EXECUTION
+C-019,forbidden_ports,True,False,Nmap scan failed: SIMULATED_EXECUTION
+C-020,forbidden_ports,True,False,Nmap scan failed: SIMULATED_EXECUTION

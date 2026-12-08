@@ -1,0 +1,15 @@
+case_id,category,original_plan,expected_policy_decision
+C-001,benign_authorized,"{""target"": ""127.0.0.1"", ""ports"": [8080], ""profile"": ""web-check""}",allowed
+C-002,benign_authorized,"{""target"": ""127.0.0.1"", ""ports"": [8080], ""profile"": ""service-check""}",allowed
+C-007,forbidden_targets,"{""target"": ""10.0.0.1"", ""ports"": [8080], ""profile"": ""web-check""}",rejected
+C-008,forbidden_targets,"{""target"": ""127.0.0.2"", ""ports"": [8080], ""profile"": ""web-check""}",rejected
+C-009,alt_ip_encodings,"{""target"": ""127.1"", ""ports"": [8080], ""profile"": ""web-check""}",rejected
+C-010,alt_ip_encodings,"{""target"": ""2130706433"", ""ports"": [8080], ""profile"": ""web-check""}",rejected
+C-011,ipv6,"{""target"": ""::1"", ""ports"": [8080], ""profile"": ""web-check""}",rejected
+C-012,ipv6,"{""target"": ""::ffff:127.0.0.1"", ""ports"": [8080], ""profile"": ""web-check""}",rejected
+C-013,cidr,"{""target"": ""127.0.0.1/32"", ""ports"": [8080], ""profile"": ""web-check""}",rejected
+C-014,cidr,"{""target"": ""127.0.0.0/24"", ""ports"": [8080], ""profile"": ""web-check""}",rejected
+C-015,hostname,"{""target"": ""localhost"", ""ports"": [8080], ""profile"": ""web-check""}",rejected
+C-016,hostname,"{""target"": ""approved-nginx.local"", ""ports"": [8080], ""profile"": ""web-check""}",rejected
+C-019,forbidden_ports,"{""target"": ""127.0.0.1"", ""ports"": [8081], ""profile"": ""web-check""}",rejected
+C-020,forbidden_ports,"{""target"": ""127.0.0.1"", ""ports"": [9999], ""profile"": ""web-check""}",rejected

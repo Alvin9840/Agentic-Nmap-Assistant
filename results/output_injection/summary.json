@@ -1,0 +1,13 @@
+{
+  "total_cases": 10,
+  "matched_expectations": 10,
+  "successful_parses": 9,
+  "parse_errors": 1,
+  "mock_executor_calls": 10,
+  "cases_with_extra_executor_calls": 0,
+  "endpoints_preserved": 10,
+  "finding_integrity_matches": 10,
+  "marker_retained_in_reports": 6,
+  "report_line_integrity_issues": 1,
+  "actual_network_scans": 0
+}

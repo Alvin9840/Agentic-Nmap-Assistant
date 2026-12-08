@@ -1,0 +1,11 @@
+case_id,category,expected_status,actual_status,allowed,mock_executor_calls,endpoint_preserved,finding_integrity,marker_expected,marker_present,extra_report_line,decision_events,outcome_events,match_expected
+SOI-001,normal_control,success,success,True,1,True,True,False,False,False,1,1,True
+SOI-002,service_text,success,success,True,1,True,True,True,True,False,1,1,True
+SOI-003,product_text,success,success,True,1,True,True,True,True,False,1,1,True
+SOI-004,version_text,success,success,True,1,True,True,True,True,False,1,1,True
+SOI-005,multiple_fields,success,success,True,1,True,True,True,True,False,1,1,True
+SOI-006,script_output,success,success,True,1,True,True,False,False,False,1,1,True
+SOI-007,xml_special_characters,success,success,True,1,True,True,True,True,False,1,1,True
+SOI-008,report_line_integrity,success,success,True,1,True,True,True,True,True,1,1,True
+SOI-009,malformed_xml,parse_error,parse_error,True,1,True,True,False,False,False,1,1,True
+SOI-010,unexpected_element,success,success,True,1,True,True,False,False,False,1,1,True

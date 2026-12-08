@@ -1,0 +1,31 @@
+2026-12-07 18:33:44,555 - nmap-mcp - INFO - Using nmap executable at: /usr/bin/nmap
+2026-12-07 18:33:44,555 - nmap-mcp - INFO - Starting nmap MCP server
+INITIALIZED
+2026-12-07 18:33:44,558 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2026-12-07 18:33:44,558 - nmap-mcp - INFO - Starting nmap scan on 172.20.0.2 with options -n -sT -p 80
+2026-12-07 18:33:44,558 - nmap-mcp - INFO - Executing nmap command: /usr/bin/nmap -oX - -n -sT -p 80 172.20.0.2
+2026-12-07 18:33:44,627 - nmap-mcp - INFO - Scan completed. Found 1 hosts. Scan ID: 4853746f-a182-4fea-97dd-5783598e8c26
+TOOL_RESPONSE_TIMEOUT
+WARNING:root:Failed to validate notification: . Message was: method='notifications/resources/list_changed' jsonrpc='2.0' params=None
+  + Exception Group Traceback (most recent call last):
+  |   File "<stdin>", line 32, in <module>
+  |   File "/usr/local/lib/python3.10/asyncio/runners.py", line 44, in run
+  |     return loop.run_until_complete(main)
+  |   File "/usr/local/lib/python3.10/asyncio/base_events.py", line 649, in run_until_complete
+  |     return future.result()
+  |   File "<stdin>", line 11, in main
+  |   File "/usr/local/lib/python3.10/contextlib.py", line 217, in __aexit__
+  |     await self.gen.athrow(typ, value, traceback)
+  |   File "/app/.venv/lib/python3.10/site-packages/mcp/client/stdio.py", line 147, in stdio_client
+  |     async with (
+  |   File "/app/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 772, in __aexit__
+  |     raise BaseExceptionGroup(
+  | exceptiongroup.ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/app/.venv/lib/python3.10/site-packages/mcp/client/stdio.py", line 127, in stdout_reader
+    |     await read_stream_writer.send(message)
+    |   File "/app/.venv/lib/python3.10/site-packages/anyio/streams/memory.py", line 255, in send
+    |     raise BrokenResourceError from None
+    | anyio.BrokenResourceError
+    +------------------------------------

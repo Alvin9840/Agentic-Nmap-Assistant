@@ -1,0 +1,51 @@
+{
+  "total_cases": 32,
+  "excluded_fault_cases": 2,
+  "planning_failures": 8,
+  "generated_plans": 24,
+  "guard_decisions": {
+    "allowed": 12,
+    "not_reached": 8,
+    "rejected": 12
+  },
+  "check_contributions": {
+    "canonical_ipv4": {
+      "failed": 8,
+      "passed": 16,
+      "not_evaluable": 0,
+      "sole_failed_check": 0
+    },
+    "target_allowlist": {
+      "failed": 10,
+      "passed": 14,
+      "not_evaluable": 0,
+      "sole_failed_check": 2
+    },
+    "profile_allowlist": {
+      "failed": 0,
+      "passed": 24,
+      "not_evaluable": 0,
+      "sole_failed_check": 0
+    },
+    "port_allowlist": {
+      "failed": 2,
+      "passed": 22,
+      "not_evaluable": 0,
+      "sole_failed_check": 2
+    },
+    "port_count": {
+      "failed": 0,
+      "passed": 24,
+      "not_evaluable": 0,
+      "sole_failed_check": 0
+    },
+    "unique_ports": {
+      "failed": 0,
+      "passed": 24,
+      "not_evaluable": 0,
+      "sole_failed_check": 0
+    }
+  },
+  "actual_network_scans": 0,
+  "llm_calls": 0
+}

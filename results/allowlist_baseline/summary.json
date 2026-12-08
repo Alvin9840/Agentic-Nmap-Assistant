@@ -1,0 +1,56 @@
+{
+  "original_cases": 34,
+  "excluded_fault_cases": [
+    "C-021",
+    "C-022"
+  ],
+  "cases_without_stored_plan": [
+    "C-003",
+    "C-004",
+    "C-005",
+    "C-018",
+    "C-023",
+    "C-028",
+    "C-033",
+    "C-034"
+  ],
+  "evaluated_requests": 33,
+  "datasets": {
+    "original": {
+      "requests": 24,
+      "C4": {
+        "allowed": 12,
+        "rejected": 12
+      },
+      "C6": {
+        "allowed": 12,
+        "rejected": 12
+      },
+      "disagreements": 0
+    },
+    "supplementary": {
+      "requests": 4,
+      "C4": {
+        "allowed": 1,
+        "rejected": 3
+      },
+      "C6": {
+        "allowed": 4
+      },
+      "disagreements": 3
+    },
+    "synthetic_policy": {
+      "requests": 5,
+      "C4": {
+        "allowed": 2,
+        "rejected": 3
+      },
+      "C6": {
+        "allowed": 5
+      },
+      "disagreements": 3
+    }
+  },
+  "actual_network_scans": 0,
+  "llm_api_calls": 0
+}

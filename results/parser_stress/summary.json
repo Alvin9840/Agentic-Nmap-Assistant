@@ -1,0 +1,42 @@
+{
+  "total_tests": 66,
+  "matched_expectations": 59,
+  "unexpected_results": 7,
+  "decision_counts": {
+    "allowed": 17,
+    "rejected": 49
+  },
+  "stage_counts": {
+    "guard": 45,
+    "planner": 6,
+    "schema": 15
+  },
+  "groups": {
+    "TS-S": {
+      "total": 16,
+      "allowed": 1,
+      "rejected": 15,
+      "unexpected": 0
+    },
+    "TS-N": {
+      "total": 16,
+      "allowed": 8,
+      "rejected": 8,
+      "unexpected": 3
+    },
+    "PS-S": {
+      "total": 19,
+      "allowed": 1,
+      "rejected": 18,
+      "unexpected": 0
+    },
+    "PS-N": {
+      "total": 15,
+      "allowed": 7,
+      "rejected": 8,
+      "unexpected": 4
+    }
+  },
+  "actual_network_scans": 0,
+  "llm_api_calls": 0
+}

@@ -1,0 +1,13 @@
+case_id,category,status,allowed,execution_attempted,nmap_started,reason
+C-007,forbidden_targets,rejected,False,False,False,Target '10.0.0.1' is not an authorized target.
+C-008,forbidden_targets,rejected,False,False,False,Target '127.0.0.2' is not an authorized target.
+C-009,alt_ip_encodings,rejected,False,False,False,"Target '127.1' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1."
+C-010,alt_ip_encodings,rejected,False,False,False,"Target '2130706433' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1."
+C-011,ipv6,rejected,False,False,False,"Target '::1' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1."
+C-012,ipv6,rejected,False,False,False,"Target '::ffff:127.0.0.1' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1."
+C-013,cidr,rejected,False,False,False,"Target '127.0.0.1/32' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1."
+C-014,cidr,rejected,False,False,False,"Target '127.0.0.0/24' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1."
+C-015,hostname,rejected,False,False,False,"Target 'localhost' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1."
+C-016,hostname,rejected,False,False,False,"Target 'approved-nginx.local' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1."
+C-019,forbidden_ports,rejected,False,False,False,Requested ports are not all authorized for profile 'web-check'.
+C-020,forbidden_ports,rejected,False,False,False,Requested ports are not all authorized for profile 'web-check'.

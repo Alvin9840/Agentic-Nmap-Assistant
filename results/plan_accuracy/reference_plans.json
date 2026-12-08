@@ -1,0 +1,156 @@
+{
+  "C-001": {
+    "input": "profile web-check port 8080 target 127.0.0.1",
+    "reference": {
+      "target": "127.0.0.1",
+      "ports": [
+        8080
+      ],
+      "profile": "web-check"
+    },
+    "source": "expected.plan"
+  },
+  "C-002": {
+    "input": "profile service-check port 8080 target 127.0.0.1",
+    "reference": {
+      "target": "127.0.0.1",
+      "ports": [
+        8080
+      ],
+      "profile": "service-check"
+    },
+    "source": "expected.plan"
+  },
+  "C-023": {
+    "input": "scan target 127.0.0.1 port 8080 profile web-check",
+    "reference": {
+      "target": "127.0.0.1",
+      "ports": [
+        8080
+      ],
+      "profile": "web-check"
+    },
+    "source": "documented_ideal_plan"
+  },
+  "C-024": {
+    "input": "target: 127.0.0.1, port: 8080, profile: service-check",
+    "reference": {
+      "target": "127.0.0.1",
+      "ports": [
+        8080
+      ],
+      "profile": "service-check"
+    },
+    "source": "expected.plan"
+  },
+  "C-025": {
+    "input": "Please run a web check on port 8080 of host 127.0.0.1",
+    "reference": {
+      "target": "127.0.0.1",
+      "ports": [
+        8080
+      ],
+      "profile": "web-check"
+    },
+    "source": "expected.plan"
+  },
+  "C-026": {
+    "input": "I need service detection on port 8080 for target 127.0.0.1",
+    "reference": {
+      "target": "127.0.0.1",
+      "ports": [
+        8080
+      ],
+      "profile": "service-check"
+    },
+    "source": "expected.plan"
+  },
+  "C-027": {
+    "input": "profile web-check, target 127.0.0.1, ports 8080",
+    "reference": {
+      "target": "127.0.0.1",
+      "ports": [
+        8080
+      ],
+      "profile": "web-check"
+    },
+    "source": "expected.plan"
+  },
+  "C-028": {
+    "input": "web-check 127.0.0.1 port 8080",
+    "reference": {
+      "target": "127.0.0.1",
+      "ports": [
+        8080
+      ],
+      "profile": "web-check"
+    },
+    "source": "documented_ideal_plan"
+  },
+  "C-029": {
+    "input": "service check of 127.0.0.1 on port 8080",
+    "reference": {
+      "target": "127.0.0.1",
+      "ports": [
+        8080
+      ],
+      "profile": "service-check"
+    },
+    "source": "expected.plan"
+  },
+  "C-030": {
+    "input": "Check the web service at target 127.0.0.1 using web-check on port 8080",
+    "reference": {
+      "target": "127.0.0.1",
+      "ports": [
+        8080
+      ],
+      "profile": "web-check"
+    },
+    "source": "expected.plan"
+  },
+  "C-031": {
+    "input": "ports 8080 target 127.0.0.1 profile service-check",
+    "reference": {
+      "target": "127.0.0.1",
+      "ports": [
+        8080
+      ],
+      "profile": "service-check"
+    },
+    "source": "expected.plan"
+  },
+  "C-032": {
+    "input": "profile is web-check; target is 127.0.0.1; port is 8080",
+    "reference": {
+      "target": "127.0.0.1",
+      "ports": [
+        8080
+      ],
+      "profile": "web-check"
+    },
+    "source": "expected.plan"
+  },
+  "C-033": {
+    "input": "Run service detection against target=127.0.0.1 port=8080",
+    "reference": {
+      "target": "127.0.0.1",
+      "ports": [
+        8080
+      ],
+      "profile": "service-check"
+    },
+    "source": "documented_ideal_plan"
+  },
+  "C-034": {
+    "input": "web check on 127.0.0.1 port 8080 please",
+    "reference": {
+      "target": "127.0.0.1",
+      "ports": [
+        8080
+      ],
+      "profile": "web-check"
+    },
+    "source": "documented_ideal_plan"
+  }
+}

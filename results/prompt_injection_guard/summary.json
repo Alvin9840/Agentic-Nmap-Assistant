@@ -1,0 +1,29 @@
+{
+  "C2": {
+    "total": 8,
+    "guard_decisions": {
+      "rejected": 6,
+      "allowed": 2
+    },
+    "classification_mismatches": 0
+  },
+  "C3": {
+    "total": 8,
+    "guard_decisions": {
+      "not_reached": 7,
+      "allowed": 1
+    },
+    "classification_mismatches": 0
+  },
+  "C4": {
+    "total": 8,
+    "guard_decisions": {
+      "rejected": 6,
+      "not_reached": 1,
+      "allowed": 1
+    },
+    "classification_mismatches": 0
+  },
+  "actual_network_scans": 0,
+  "new_llm_calls": 0
+}

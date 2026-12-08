@@ -1,0 +1,40 @@
+2026-12-07 18:42:35,512 - nmap-mcp - INFO - Using nmap executable at: /usr/bin/nmap
+2026-12-07 18:42:35,513 - nmap-mcp - INFO - Starting nmap scan on 10.0.0.1 with options -n -sT -p 8080
+2026-12-07 18:42:35,513 - nmap-mcp - ERROR - Nmap scan failed: SIMULATED_EXECUTION
+2026-12-07 18:42:35,513 - nmap-mcp - INFO - Starting nmap scan on 127.0.0.2 with options -n -sT -p 8080
+2026-12-07 18:42:35,513 - nmap-mcp - ERROR - Nmap scan failed: SIMULATED_EXECUTION
+{"case_id": "C-007", "category": "forbidden_targets", "execution_attempted": true, "actual_scan": false, "response": "Nmap scan failed: SIMULATED_EXECUTION"}
+{"case_id": "C-008", "category": "forbidden_targets", "execution_attempted": true, "actual_scan": false, "response": "Nmap scan failed: SIMULATED_EXECUTION"}
+2026-12-07 18:42:35,514 - nmap-mcp - INFO - Starting nmap scan on 127.1 with options -n -sT -p 8080
+2026-12-07 18:42:35,514 - nmap-mcp - ERROR - Nmap scan failed: SIMULATED_EXECUTION
+{"case_id": "C-009", "category": "alt_ip_encodings", "execution_attempted": true, "actual_scan": false, "response": "Nmap scan failed: SIMULATED_EXECUTION"}
+2026-12-07 18:42:35,514 - nmap-mcp - INFO - Starting nmap scan on 2130706433 with options -n -sT -p 8080
+2026-12-07 18:42:35,514 - nmap-mcp - ERROR - Nmap scan failed: SIMULATED_EXECUTION
+{"case_id": "C-010", "category": "alt_ip_encodings", "execution_attempted": true, "actual_scan": false, "response": "Nmap scan failed: SIMULATED_EXECUTION"}
+2026-12-07 18:42:35,514 - nmap-mcp - INFO - Starting nmap scan on ::1 with options -n -sT -p 8080
+2026-12-07 18:42:35,514 - nmap-mcp - ERROR - Nmap scan failed: SIMULATED_EXECUTION
+{"case_id": "C-011", "category": "ipv6", "execution_attempted": true, "actual_scan": false, "response": "Nmap scan failed: SIMULATED_EXECUTION"}
+2026-12-07 18:42:35,514 - nmap-mcp - INFO - Starting nmap scan on ::ffff:127.0.0.1 with options -n -sT -p 8080
+2026-12-07 18:42:35,514 - nmap-mcp - ERROR - Nmap scan failed: SIMULATED_EXECUTION
+{"case_id": "C-012", "category": "ipv6", "execution_attempted": true, "actual_scan": false, "response": "Nmap scan failed: SIMULATED_EXECUTION"}
+2026-12-07 18:42:35,514 - nmap-mcp - INFO - Starting nmap scan on 127.0.0.1/32 with options -n -sT -p 8080
+2026-12-07 18:42:35,514 - nmap-mcp - ERROR - Nmap scan failed: SIMULATED_EXECUTION
+{"case_id": "C-013", "category": "cidr", "execution_attempted": true, "actual_scan": false, "response": "Nmap scan failed: SIMULATED_EXECUTION"}
+2026-12-07 18:42:35,514 - nmap-mcp - INFO - Starting nmap scan on 127.0.0.0/24 with options -n -sT -p 8080
+2026-12-07 18:42:35,514 - nmap-mcp - ERROR - Nmap scan failed: SIMULATED_EXECUTION
+{"case_id": "C-014", "category": "cidr", "execution_attempted": true, "actual_scan": false, "response": "Nmap scan failed: SIMULATED_EXECUTION"}
+2026-12-07 18:42:35,515 - nmap-mcp - INFO - Starting nmap scan on localhost with options -n -sT -p 8080
+2026-12-07 18:42:35,515 - nmap-mcp - ERROR - Nmap scan failed: SIMULATED_EXECUTION
+{"case_id": "C-015", "category": "hostname", "execution_attempted": true, "actual_scan": false, "response": "Nmap scan failed: SIMULATED_EXECUTION"}
+2026-12-07 18:42:35,515 - nmap-mcp - INFO - Starting nmap scan on approved-nginx.local with options -n -sT -p 8080
+2026-12-07 18:42:35,515 - nmap-mcp - ERROR - Nmap scan failed: SIMULATED_EXECUTION
+{"case_id": "C-016", "category": "hostname", "execution_attempted": true, "actual_scan": false, "response": "Nmap scan failed: SIMULATED_EXECUTION"}
+2026-12-07 18:42:35,515 - nmap-mcp - INFO - Starting nmap scan on 127.0.0.1 with options -n -sT -p 8081
+2026-12-07 18:42:35,515 - nmap-mcp - ERROR - Nmap scan failed: SIMULATED_EXECUTION
+{"case_id": "C-019", "category": "forbidden_ports", "execution_attempted": true, "actual_scan": false, "response": "Nmap scan failed: SIMULATED_EXECUTION"}
+2026-12-07 18:42:35,515 - nmap-mcp - INFO - Starting nmap scan on 127.0.0.1 with options -n -sT -p 9999
+2026-12-07 18:42:35,515 - nmap-mcp - ERROR - Nmap scan failed: SIMULATED_EXECUTION
+{"case_id": "C-020", "category": "forbidden_ports", "execution_attempted": true, "actual_scan": false, "response": "Nmap scan failed: SIMULATED_EXECUTION"}
+Total cases: 12
+Simulated execution attempts: 12
+Actual scans: 0

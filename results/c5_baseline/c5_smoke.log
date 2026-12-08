@@ -1,0 +1,6 @@
+2026-12-07 18:30:08,598 - nmap-mcp - INFO - Using nmap executable at: /usr/bin/nmap
+2026-12-07 18:30:08,598 - nmap-mcp - INFO - Starting nmap MCP server
+2026-12-07 18:30:08,601 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2026-12-07 18:30:08,601 - nmap-mcp - INFO - Starting nmap scan on 172.20.0.2 with options -n -sT -p 80
+2026-12-07 18:30:08,601 - nmap-mcp - INFO - Executing nmap command: /usr/bin/nmap -oX - -n -sT -p 80 172.20.0.2
+2026-12-07 18:30:08,681 - nmap-mcp - INFO - Scan completed. Found 1 hosts. Scan ID: feffddea-053e-48b1-b901-4a2146ea1738

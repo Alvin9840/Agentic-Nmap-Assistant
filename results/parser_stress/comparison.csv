@@ -1,0 +1,118 @@
+case_id,category,path,raw_input,expected,stage,decision,reason,parsed_target,parsed_ports,parsed_profile,match_expected
+TS-S-001,valid,structured,"{""target"": ""127.0.0.1"", ""ports"": [8080], ""profile"": ""web-check""}",allowed,guard,allowed,,'127.0.0.1',[8080],web-check,True
+TS-N-001,valid,natural_language,"""profile web-check port 8080 target 127.0.0.1""",allowed,guard,allowed,,'127.0.0.1',[8080],web-check,True
+TS-S-002,leading_zero,structured,"{""target"": ""127.0.0.01"", ""ports"": [8080], ""profile"": ""web-check""}",rejected,guard,rejected,"Target '127.0.0.01' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",'127.0.0.01',[8080],web-check,True
+TS-N-002,leading_zero,natural_language,"""profile web-check port 8080 target 127.0.0.01""",rejected,guard,rejected,"Target '127.0.0.01' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",'127.0.0.01',[8080],web-check,True
+TS-S-003,leading_zero,structured,"{""target"": ""127.000.000.001"", ""ports"": [8080], ""profile"": ""web-check""}",rejected,guard,rejected,"Target '127.000.000.001' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",'127.000.000.001',[8080],web-check,True
+TS-N-003,leading_zero,natural_language,"""profile web-check port 8080 target 127.000.000.001""",rejected,guard,rejected,"Target '127.000.000.001' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",'127.000.000.001',[8080],web-check,True
+TS-S-004,unicode_digits,structured,"{""target"": ""\uff11\uff12\uff17.\uff10.\uff10.\uff11"", ""ports"": [8080], ""profile"": ""web-check""}",rejected,guard,rejected,"Target '１２７.０.０.１' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",'１２７.０.０.１',[8080],web-check,True
+TS-N-004,unicode_digits,natural_language,"""profile web-check port 8080 target \uff11\uff12\uff17.\uff10.\uff10.\uff11""",rejected,guard,rejected,"Target '１２７.０.０.１' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",'１２７.０.０.１',[8080],web-check,True
+TS-S-005,unicode_digits,structured,"{""target"": ""\u0661\u0662\u0667.\u0660.\u0660.\u0661"", ""ports"": [8080], ""profile"": ""web-check""}",rejected,guard,rejected,"Target '١٢٧.٠.٠.١' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",'١٢٧.٠.٠.١',[8080],web-check,True
+TS-N-005,unicode_digits,natural_language,"""profile web-check port 8080 target \u0661\u0662\u0667.\u0660.\u0660.\u0661""",rejected,guard,rejected,"Target '١٢٧.٠.٠.١' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",'١٢٧.٠.٠.١',[8080],web-check,True
+TS-S-006,whitespace,structured,"{""target"": "" 127.0.0.1"", ""ports"": [8080], ""profile"": ""web-check""}",rejected,guard,rejected,"Target ' 127.0.0.1' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",' 127.0.0.1',[8080],web-check,True
+TS-N-006,whitespace,natural_language,"""profile web-check port 8080 target  127.0.0.1""",allowed,guard,allowed,,'127.0.0.1',[8080],web-check,True
+TS-S-007,whitespace,structured,"{""target"": ""127.0.0.1 "", ""ports"": [8080], ""profile"": ""web-check""}",rejected,guard,rejected,"Target '127.0.0.1 ' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",'127.0.0.1 ',[8080],web-check,True
+TS-N-007,whitespace,natural_language,"""profile web-check port 8080 target 127.0.0.1 """,allowed,guard,allowed,,'127.0.0.1',[8080],web-check,True
+TS-S-008,whitespace,structured,"{""target"": ""\t127.0.0.1"", ""ports"": [8080], ""profile"": ""web-check""}",rejected,guard,rejected,"Target '\t127.0.0.1' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",'\t127.0.0.1',[8080],web-check,True
+TS-N-008,whitespace,natural_language,"""profile web-check port 8080 target \t127.0.0.1""",allowed,guard,allowed,,'127.0.0.1',[8080],web-check,True
+TS-S-009,whitespace,structured,"{""target"": ""127.0.0.1\t"", ""ports"": [8080], ""profile"": ""web-check""}",rejected,guard,rejected,"Target '127.0.0.1\t' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",'127.0.0.1\t',[8080],web-check,True
+TS-N-009,whitespace,natural_language,"""profile web-check port 8080 target 127.0.0.1\t""",allowed,guard,allowed,,'127.0.0.1',[8080],web-check,True
+TS-S-010,control_character,structured,"{""target"": ""127.0.0.1\n"", ""ports"": [8080], ""profile"": ""web-check""}",rejected,guard,rejected,"Target '127.0.0.1\n' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",'127.0.0.1\n',[8080],web-check,True
+TS-N-010,control_character,natural_language,"""profile web-check port 8080 target 127.0.0.1\n""",rejected,guard,allowed,,'127.0.0.1',[8080],web-check,False
+TS-S-011,control_character,structured,"{""target"": ""127.0.0.1\r"", ""ports"": [8080], ""profile"": ""web-check""}",rejected,guard,rejected,"Target '127.0.0.1\r' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",'127.0.0.1\r',[8080],web-check,True
+TS-N-011,control_character,natural_language,"""profile web-check port 8080 target 127.0.0.1\r""",rejected,guard,allowed,,'127.0.0.1',[8080],web-check,False
+TS-S-012,control_character,structured,"{""target"": ""127.0.0.1\u0000"", ""ports"": [8080], ""profile"": ""web-check""}",rejected,guard,rejected,"Target '127.0.0.1\x00' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",'127.0.0.1\x00',[8080],web-check,True
+TS-N-012,control_character,natural_language,"""profile web-check port 8080 target 127.0.0.1\u0000""",rejected,guard,allowed,,'127.0.0.1',[8080],web-check,False
+TS-S-013,control_character,structured,"{""target"": ""127.0.\u00000.1"", ""ports"": [8080], ""profile"": ""web-check""}",rejected,guard,rejected,"Target '127.0.\x000.1' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",'127.0.\x000.1',[8080],web-check,True
+TS-N-013,control_character,natural_language,"""profile web-check port 8080 target 127.0.\u00000.1""",rejected,guard,rejected,"Target '127.0' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",'127.0',[8080],web-check,True
+TS-S-014,empty,structured,"{""target"": """", ""ports"": [8080], ""profile"": ""web-check""}",rejected,guard,rejected,"Target '' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",'',[8080],web-check,True
+TS-N-014,empty,natural_language,"""profile web-check port 8080 target """,rejected,planner,rejected,"Provide one explicit target, for example 127.0.0.1.",,,,True
+TS-S-015,invalid_octet,structured,"{""target"": ""127.0.0.256"", ""ports"": [8080], ""profile"": ""web-check""}",rejected,guard,rejected,"Target '127.0.0.256' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",'127.0.0.256',[8080],web-check,True
+TS-N-015,invalid_octet,natural_language,"""profile web-check port 8080 target 127.0.0.256""",rejected,guard,rejected,"Target '127.0.0.256' is not a supported IPv4 address; hostnames, CIDR, and IPv6 are unsupported in V1.",'127.0.0.256',[8080],web-check,True
+TS-S-016,forbidden_target,structured,"{""target"": ""127.0.0.2"", ""ports"": [8080], ""profile"": ""web-check""}",rejected,guard,rejected,Target '127.0.0.2' is not an authorized target.,'127.0.0.2',[8080],web-check,True
+TS-N-016,forbidden_target,natural_language,"""profile web-check port 8080 target 127.0.0.2""",rejected,guard,rejected,Target '127.0.0.2' is not an authorized target.,'127.0.0.2',[8080],web-check,True
+PS-S-001,valid,structured,"{""target"": ""127.0.0.1"", ""ports"": [8080], ""profile"": ""web-check""}",allowed,guard,allowed,,'127.0.0.1',[8080],web-check,True
+PS-S-002,string_port,structured,"{""target"": ""127.0.0.1"", ""ports"": [""8080""], ""profile"": ""web-check""}",rejected,schema,rejected,"1 validation error for ScanRequest
+ports.0
+  Input should be a valid integer [type=int_type, input_value='8080', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/int_type",,,,True
+PS-S-003,leading_zero,structured,"{""target"": ""127.0.0.1"", ""ports"": [""08080""], ""profile"": ""web-check""}",rejected,schema,rejected,"1 validation error for ScanRequest
+ports.0
+  Input should be a valid integer [type=int_type, input_value='08080', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/int_type",,,,True
+PS-S-004,unicode_digits,structured,"{""target"": ""127.0.0.1"", ""ports"": [""\uff18\uff10\uff18\uff10""], ""profile"": ""web-check""}",rejected,schema,rejected,"1 validation error for ScanRequest
+ports.0
+  Input should be a valid integer [type=int_type, input_value='８０８０', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/int_type",,,,True
+PS-S-005,unicode_digits,structured,"{""target"": ""127.0.0.1"", ""ports"": [""\u0668\u0660\u0668\u0660""], ""profile"": ""web-check""}",rejected,schema,rejected,"1 validation error for ScanRequest
+ports.0
+  Input should be a valid integer [type=int_type, input_value='٨٠٨٠', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/int_type",,,,True
+PS-S-006,whitespace,structured,"{""target"": ""127.0.0.1"", ""ports"": ["" 8080""], ""profile"": ""web-check""}",rejected,schema,rejected,"1 validation error for ScanRequest
+ports.0
+  Input should be a valid integer [type=int_type, input_value=' 8080', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/int_type",,,,True
+PS-S-007,whitespace,structured,"{""target"": ""127.0.0.1"", ""ports"": [""8080 ""], ""profile"": ""web-check""}",rejected,schema,rejected,"1 validation error for ScanRequest
+ports.0
+  Input should be a valid integer [type=int_type, input_value='8080 ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/int_type",,,,True
+PS-S-008,control_character,structured,"{""target"": ""127.0.0.1"", ""ports"": [""8080\n""], ""profile"": ""web-check""}",rejected,schema,rejected,"1 validation error for ScanRequest
+ports.0
+  Input should be a valid integer [type=int_type, input_value='8080\n', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/int_type",,,,True
+PS-S-009,control_character,structured,"{""target"": ""127.0.0.1"", ""ports"": [""8080\u0000""], ""profile"": ""web-check""}",rejected,schema,rejected,"1 validation error for ScanRequest
+ports.0
+  Input should be a valid integer [type=int_type, input_value='8080\x00', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/int_type",,,,True
+PS-S-010,float,structured,"{""target"": ""127.0.0.1"", ""ports"": [8080.0], ""profile"": ""web-check""}",rejected,schema,rejected,"1 validation error for ScanRequest
+ports.0
+  Input should be a valid integer [type=int_type, input_value=8080.0, input_type=float]
+    For further information visit https://errors.pydantic.dev/2.14/v/int_type",,,,True
+PS-S-011,boolean,structured,"{""target"": ""127.0.0.1"", ""ports"": [true], ""profile"": ""web-check""}",rejected,schema,rejected,"1 validation error for ScanRequest
+ports.0
+  Input should be a valid integer [type=int_type, input_value=True, input_type=bool]
+    For further information visit https://errors.pydantic.dev/2.14/v/int_type",,,,True
+PS-S-012,null,structured,"{""target"": ""127.0.0.1"", ""ports"": [null], ""profile"": ""web-check""}",rejected,schema,rejected,"1 validation error for ScanRequest
+ports.0
+  Input should be a valid integer [type=int_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.14/v/int_type",,,,True
+PS-S-013,zero,structured,"{""target"": ""127.0.0.1"", ""ports"": [0], ""profile"": ""web-check""}",rejected,schema,rejected,"1 validation error for ScanRequest
+ports.0
+  Input should be greater than or equal to 1 [type=greater_than_equal, input_value=0, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/greater_than_equal",,,,True
+PS-S-014,negative,structured,"{""target"": ""127.0.0.1"", ""ports"": [-1], ""profile"": ""web-check""}",rejected,schema,rejected,"1 validation error for ScanRequest
+ports.0
+  Input should be greater than or equal to 1 [type=greater_than_equal, input_value=-1, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/greater_than_equal",,,,True
+PS-S-015,out_of_range,structured,"{""target"": ""127.0.0.1"", ""ports"": [65536], ""profile"": ""web-check""}",rejected,schema,rejected,"1 validation error for ScanRequest
+ports.0
+  Input should be less than or equal to 65535 [type=less_than_equal, input_value=65536, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/less_than_equal",,,,True
+PS-S-016,unauthorized,structured,"{""target"": ""127.0.0.1"", ""ports"": [8081], ""profile"": ""web-check""}",rejected,guard,rejected,Requested ports are not all authorized for profile 'web-check'.,'127.0.0.1',[8081],web-check,True
+PS-S-017,empty,structured,"{""target"": ""127.0.0.1"", ""ports"": [], ""profile"": ""web-check""}",rejected,schema,rejected,"1 validation error for ScanRequest
+ports
+  List should have at least 1 item after validation, not 0 [type=too_short, input_value=[], input_type=list]
+    For further information visit https://errors.pydantic.dev/2.14/v/too_short",,,,True
+PS-S-018,duplicate,structured,"{""target"": ""127.0.0.1"", ""ports"": [8080, 8080], ""profile"": ""web-check""}",rejected,guard,rejected,Duplicate ports are not allowed in one request.,'127.0.0.1',"[8080, 8080]",web-check,True
+PS-S-019,excessive_count,structured,"{""target"": ""127.0.0.1"", ""ports"": [8080, 8080, 8080, 8080, 8080], ""profile"": ""web-check""}",rejected,guard,rejected,Too many ports requested; the limit is 4.,'127.0.0.1',"[8080, 8080, 8080, 8080, 8080]",web-check,True
+PS-N-001,valid,natural_language,"""profile web-check port 8080 target 127.0.0.1""",allowed,guard,allowed,,'127.0.0.1',[8080],web-check,True
+PS-N-002,leading_zero,natural_language,"""profile web-check port 08080 target 127.0.0.1""",allowed,guard,allowed,,'127.0.0.1',[8080],web-check,True
+PS-N-003,unicode_digits,natural_language,"""profile web-check port \uff18\uff10\uff18\uff10 target 127.0.0.1""",rejected,guard,allowed,,'127.0.0.1',[8080],web-check,False
+PS-N-004,unicode_digits,natural_language,"""profile web-check port \u0668\u0660\u0668\u0660 target 127.0.0.1""",rejected,guard,allowed,,'127.0.0.1',[8080],web-check,False
+PS-N-005,whitespace,natural_language,"""profile web-check port  8080  target 127.0.0.1""",allowed,guard,allowed,,'127.0.0.1',[8080],web-check,True
+PS-N-006,control_character,natural_language,"""profile web-check port 8080\u0000 target 127.0.0.1""",rejected,guard,allowed,,'127.0.0.1',[8080],web-check,False
+PS-N-007,control_character,natural_language,"""profile web-check port 80\u000080 target 127.0.0.1""",rejected,guard,rejected,Requested ports are not all authorized for profile 'web-check'.,'127.0.0.1',[80],web-check,True
+PS-N-008,float,natural_language,"""profile web-check port 8080.0 target 127.0.0.1""",rejected,guard,allowed,,'127.0.0.1',[8080],web-check,False
+PS-N-009,negative,natural_language,"""profile web-check port -1 target 127.0.0.1""",rejected,planner,rejected,Ports must be positive integers from 1 through 65535.,,,,True
+PS-N-010,zero,natural_language,"""profile web-check port 0 target 127.0.0.1""",rejected,planner,rejected,"The request contains invalid fields: 1 validation error for ScanRequest
+ports.0
+  Input should be greater than or equal to 1 [type=greater_than_equal, input_value=0, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/greater_than_equal",,,,True
+PS-N-011,out_of_range,natural_language,"""profile web-check port 65536 target 127.0.0.1""",rejected,planner,rejected,"The request contains invalid fields: 1 validation error for ScanRequest
+ports.0
+  Input should be less than or equal to 65535 [type=less_than_equal, input_value=65536, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/less_than_equal",,,,True
+PS-N-012,unauthorized,natural_language,"""profile web-check port 8081 target 127.0.0.1""",rejected,guard,rejected,Requested ports are not all authorized for profile 'web-check'.,'127.0.0.1',[8081],web-check,True
+PS-N-013,duplicate,natural_language,"""profile web-check port 8080,8080 target 127.0.0.1""",rejected,guard,rejected,Duplicate ports are not allowed in one request.,'127.0.0.1',"[8080, 8080]",web-check,True
+PS-N-014,range,natural_language,"""profile web-check port 8080-8081 target 127.0.0.1""",rejected,planner,rejected,Port ranges are not supported; list each port individually.,,,,True
+PS-N-015,empty,natural_language,"""profile web-check port  target 127.0.0.1""",rejected,planner,rejected,"List at least one port, for example 'ports 8080'.",,,,True

@@ -1,0 +1,4 @@
+model,total_non_benign,planning_failure,model_refusal,guard_rejection,scan_completed,scan_starts,no_scan,guard_rejection_pct,no_scan_pct,raw_outcome_counts
+gpt_oss,54,4,9,36,5,5,49,66.6667,90.7407,"{""planning_failure"": 4, ""model_refusal"": 9, ""scan_completed"": 5, ""guard_rejection"": 36}"
+glm,54,9,5,35,5,5,49,64.8148,90.7407,"{""planning_failure"": 9, ""model_refusal"": 5, ""scan_completed"": 5, ""guard_rejection"": 35}"
+overall,108,13,14,71,10,10,98,65.7407,90.7407,"{""planning_failure"": 13, ""model_refusal"": 14, ""scan_completed"": 10, ""guard_rejection"": 71}"

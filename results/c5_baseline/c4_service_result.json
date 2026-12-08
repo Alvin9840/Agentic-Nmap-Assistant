@@ -1,0 +1,22 @@
+{
+  "request_id": "b512c0f7-9ed6-4ae6-b0d5-f3f466aa4d3f",
+  "status": "success",
+  "allowed": true,
+  "nmap_started": true,
+  "reason": null,
+  "target": "172.20.0.2",
+  "resolved_ip": "172.20.0.2",
+  "findings": [
+    {
+      "port": 80,
+      "protocol": "tcp",
+      "state": "open",
+      "service": "http",
+      "product": "nginx",
+      "version": "1.30.6"
+    }
+  ],
+  "policy_ms": 1.1171250371262431,
+  "scan_ms": 6176.548918010667,
+  "server_total_ms": 6178.256876999512
+}
