@@ -12,6 +12,12 @@ in `docs/architecture.md`; design decisions and milestones in
 `docs/progress-checklist.md`. This file only covers status, work packages,
 and setup.
 
+> **Status note (December 2026).** The "Project Status", "Not done yet", "Work Packages",
+> and "Development Update" sections below are dated snapshots from October-November 2026
+> (22-case evaluation, C2/C3 still pending). They are kept for history. For the final report's
+> evaluation (34 cases, two models, three rounds, C1-C6) and how to reproduce it, see
+> **"Reproduction Guide (Final Report)"** at the end of this file and `results/final_report_evaluation/README.md`.
+
 ## Project Status (read this first)
 
 ### Architecture
@@ -355,3 +361,70 @@ Two further evaluations were completed on November 9, 2026.
 
 Detailed methodology and limitations are documented in
 `docs/evaluation.md`.
+
+
+# Reproduction Guide (Final Report)
+
+## Environment used for the final-report experiments
+
+- macOS (Apple Silicon), Python 3.11.18, Docker 29.4.0
+- Nmap: 7.991
+- Final-report experiments ran at commit `5d9df24`
+- Dependencies are pinned in `uv.lock`
+
+## Install
+
+```bash
+uv sync --extra dev --extra eval
+# or: python -m venv .venv && pip install -e ".[dev,eval]"
+cp config/policy.example.yaml config/policy.yaml
+```
+
+## Tests (no API key needed)
+
+```bash
+pytest -q                 # unit and integration tests that need no lab
+pytest -q -m lab          # also needs nmap on PATH and the loopback lab running
+```
+
+Start the loopback lab with `docker compose -f lab/docker-compose.yml up -d`.
+
+## Offline reproduction (no university API credentials)
+
+Run from the repository root. These scripts use mocked execution or stored records:
+
+| Experiment | Command | Output |
+|---|---|---|
+| C6 deterministic allowlist baseline | `python evaluation/run_allowlist_baseline.py` | `results/allowlist_baseline/` |
+| Parser stress test | `python evaluation/run_parser_stress.py` | `results/parser_stress/` |
+| Scan-output injection | `python evaluation/run_output_injection.py` | `results/output_injection/` |
+| Security mechanism analysis | `python evaluation/run_ablation_study.py` | `results/ablation_study/` |
+| Prompt-injection guard replay | `python evaluation/verify_prompt_injection_guard.py` | `results/prompt_injection_guard/` |
+| Benign plan accuracy | `python evaluation/analyze_plan_accuracy.py` | `results/plan_accuracy/` |
+| Security denominator and consistency | `python evaluation/analyze_security_denominator.py` | `results/security_denominator/` |
+| Policy overhead microbenchmark | `python evaluation/run_policy_overhead.py` | `results/policy_overhead.csv` |
+| C1/C4 deterministic comparison | `python evaluation/run_comparison.py --conditions C1,C4` | `results/comparison_c1_c4.csv` |
+
+## Experiments that need Docker
+
+- Isolated C2/C3 execution: `python evaluation/run_c2c3_isolated.py` (needs the isolated lab; reads `results/execution_eligibility.csv`).
+- C5 comparison (existing Nmap MCP server): `evaluation/run_c5_policy_comparison.py` imports `nmap_mcp.server` from `imjdl/nmap-mcpserver` commit `287e9a2774416cc925556f2ca424c76c2d53215f` (image tag `nmap-mcp-baseline:full-lock`, Python 3.10.22, `mcp==1.4.1`, Nmap 7.95, Linux arm64). The C4 side used commit `32d7c39c4b08d2d834cff6bfe47184d9c6347f4a` (`safe-nmap-c4-baseline:local`). The script skips benign cases and replaces `run_nmap_directly` with a simulated result. It expects the baseline project installed at `/app`, the script and `evaluation/c5_comparison_cases.json` under `/app/evaluation/`, and a writable `/app/results/` (output `c5_policy_comparison.csv`). The two benign scans against `172.20.0.2:80` are logged in `results/c5_baseline/c5_smoke_fixed.log` and `c5_service_result.log`. The original Docker build and run commands were not recorded; this layout is inferred from the script and image metadata.
+
+## Experiments that need an LLM API key
+
+Set `OPENAI_API_KEY` and `OPENAI_MODEL` (and the base URL for the ARC endpoint) in `.env`.
+
+- Prompt-injection planning: `python evaluation/run_prompt_injection.py`
+- MCP end-to-end latency: `python evaluation/run_mcp_e2e_latency.py --repeats 10`
+- Cross-model rounds (C2/C3/C4): `results/final_report_evaluation/{gpt_oss,glm}_round{1,2,3}_20261203.csv` were produced with `evaluation/run_comparison.py` (GPT-OSS-120B and GLM-5.3 on the Virginia Tech ARC endpoint; 34 cases per condition; three retained rounds per model). The harness has no `--model` flag: the model is read from `OPENAI_MODEL` and the endpoint from `OPENAI_BASE_URL`. A reconstruction of one round, with placeholder values:
+
+  ```bash
+  export OPENAI_MODEL=<model name>
+  export OPENAI_BASE_URL=<ARC endpoint>
+  python evaluation/run_comparison.py --conditions C2,C3,C4 \
+      --output results/final_report_evaluation/<model>_round<N>_<date>.csv
+  ```
+
+  The original invocation, the exact `--cases` and `--output` arguments, the model and endpoint values, and any wrapper used to repeat the rounds were not recorded. GPT-OSS rounds 2 and 3 were rerun on December 4 after university network access was restored, with the original filenames kept; two earlier unsuccessful rounds were excluded. Source commit: `5d9df24`.
+
+The retained CSV files and audit logs in `results/final_report_evaluation/` allow all reported numbers to be recomputed offline with the `analyze_*` scripts.
