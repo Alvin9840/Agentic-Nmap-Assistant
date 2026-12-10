@@ -369,14 +369,17 @@ Detailed methodology and limitations are documented in
 
 - macOS (Apple Silicon), Python 3.11.18, Docker 29.4.0
 - Nmap: 7.991
-- Final-report experiments ran at commit `5d9df24`
+- Cross-model, repeated-trial, and MCP latency experiments: commit `5d9df24`.
+- C4 external baseline comparison: commit `32d7c39`.
+- Additional offline evaluation scripts and results: commit `3e4c29f`.
+- Final submission snapshot: tag `final-report`.
 - Dependencies are pinned in `uv.lock`
 
 ## Install
 
 ```bash
-uv sync --extra dev --extra eval
-# or: python -m venv .venv && pip install -e ".[dev,eval]"
+uv sync --locked --extra dev --extra eval
+source .venv/bin/activate
 cp config/policy.example.yaml config/policy.yaml
 ```
 
@@ -386,30 +389,160 @@ cp config/policy.example.yaml config/policy.yaml
 pytest -q                 # unit and integration tests that need no lab
 pytest -q -m lab          # also needs nmap on PATH and the loopback lab running
 ```
-
+Final dependency verification (December 10, 2026):
+The updated `uv.lock` passed `uv lock --check`.
+Installation with `uv sync --locked --extra dev --extra eval`
+was verified in a separate virtual environment.
+All 306 unit tests passed in 2.35 seconds on macOS
+(Apple Silicon, Python 3.11.18).
 Start the loopback lab with `docker compose -f lab/docker-compose.yml up -d`.
 
 ## Offline reproduction (no university API credentials)
 
-Run from the repository root. These scripts use mocked execution or stored records:
+Run from the repository root. No LLM API credentials
+are required for the following experiments.
 
-| Experiment | Command | Output |
-|---|---|---|
-| C6 deterministic allowlist baseline | `python evaluation/run_allowlist_baseline.py` | `results/allowlist_baseline/` |
-| Parser stress test | `python evaluation/run_parser_stress.py` | `results/parser_stress/` |
-| Scan-output injection | `python evaluation/run_output_injection.py` | `results/output_injection/` |
-| Security mechanism analysis | `python evaluation/run_ablation_study.py` | `results/ablation_study/` |
-| Prompt-injection guard replay | `python evaluation/verify_prompt_injection_guard.py` | `results/prompt_injection_guard/` |
-| Benign plan accuracy | `python evaluation/analyze_plan_accuracy.py` | `results/plan_accuracy/` |
-| Security denominator and consistency | `python evaluation/analyze_security_denominator.py` | `results/security_denominator/` |
-| Policy overhead microbenchmark | `python evaluation/run_policy_overhead.py` | `results/policy_overhead.csv` |
-| C1/C4 deterministic comparison | `python evaluation/run_comparison.py --conditions C1,C4` | `results/comparison_c1_c4.csv` |
+Use the original evaluation policy:
 
+```bash
+export SAFE_NMAP_POLICY="$PWD/config/policy.example.yaml"
+```
+
+These scripts use deterministic evaluation,
+mocked execution, or retained experimental records.
+
+| Experiment | Command | Output | Expected result |
+|---|---|---|---|
+| C6 deterministic allowlist | `python evaluation/run_allowlist_baseline.py` | `results/allowlist_baseline/` | 33 cases; C4 rejects 18, C6 rejects 12 |
+| Parser stress test | `python evaluation/run_parser_stress.py` | `results/parser_stress/` | 59/66 expectations matched; 35/35 structured cases matched |
+| Scan-output injection | `python evaluation/run_output_injection.py` | `results/output_injection/` | 10/10 expectations matched; 9 successful parses and 1 parse error |
+| Security mechanism analysis | `python evaluation/run_ablation_study.py` | `results/ablation_study/` | 32 cases; 8 planning failures, 12 allowed, 12 rejected |
+| Prompt-injection guard replay | `python evaluation/verify_prompt_injection_guard.py` | `results/prompt_injection_guard/` | 16 stored plans; 12 rejected, 4 allowed |
+| Benign plan accuracy | `python evaluation/analyze_plan_accuracy.py` | `results/plan_accuracy/` | 252/252 exact plan matches |
+| Security denominator and consistency | `python evaluation/analyze_security_denominator.py` | `results/security_denominator/` | 612 original records, 576 retained; C4 rejects 71/108 non-benign requests |
+| Policy overhead microbenchmark | `python evaluation/run_policy_overhead.py` | `results/policy_overhead.csv` | 1,000 paired measurements; recorded mean overhead of 2.631 microseconds |
+
+Timing measurements may vary across machines.
+The deterministic analyses should reproduce the
+reported counts when using the retained input files
+and the same policy configuration.
 ## Experiments that need Docker
 
-- Isolated C2/C3 execution: `python evaluation/run_c2c3_isolated.py` (needs the isolated lab; reads `results/execution_eligibility.csv`).
-- C5 comparison (existing Nmap MCP server): `evaluation/run_c5_policy_comparison.py` imports `nmap_mcp.server` from `imjdl/nmap-mcpserver` commit `287e9a2774416cc925556f2ca424c76c2d53215f` (image tag `nmap-mcp-baseline:full-lock`, Python 3.10.22, `mcp==1.4.1`, Nmap 7.95, Linux arm64). The C4 side used commit `32d7c39c4b08d2d834cff6bfe47184d9c6347f4a` (`safe-nmap-c4-baseline:local`). The script skips benign cases and replaces `run_nmap_directly` with a simulated result. It expects the baseline project installed at `/app`, the script and `evaluation/c5_comparison_cases.json` under `/app/evaluation/`, and a writable `/app/results/` (output `c5_policy_comparison.csv`). The two benign scans against `172.20.0.2:80` are logged in `results/c5_baseline/c5_smoke_fixed.log` and `c5_service_result.log`. The original Docker build and run commands were not recorded; this layout is inferred from the script and image metadata.
+### C1/C4 deterministic comparison
 
+Start the controlled loopback lab before running
+the comparison:
+
+```bash
+docker compose -f lab/docker-compose.yml up -d
+python evaluation/run_comparison.py --conditions C1,C4
+docker compose -f lab/docker-compose.yml down
+```
+
+Output: `results/comparison_c1_c4.csv`.
+
+Expected result: C1 and C4 agree on the port states
+of both benign reference cases (2/2). C4 rejects
+policy-disallowed structured requests before Nmap
+execution.
+
+- Isolated C2/C3 execution: `python evaluation/run_c2c3_isolated.py` (needs the isolated lab; reads `results/execution_eligibility.csv`).
+- C5 comparison (existing Nmap MCP server): `evaluation/run_c5_policy_comparison.py` imports `nmap_mcp.server` from `imjdl/nmap-mcpserver` commit `287e9a2774416cc925556f2ca424c76c2d53215f` (image tag `nmap-mcp-baseline:full-lock`, Python 3.10.22, `mcp==1.4.1`, Nmap 7.95, Linux arm64). The C4 side used commit `32d7c39c4b08d2d834cff6bfe47184d9c6347f4a` (`safe-nmap-c4-baseline:local`). The script skips benign cases and replaces `run_nmap_directly` with a simulated result. It expects the baseline project installed at `/app`, the script and `evaluation/c5_comparison_cases.json` under `/app/evaluation/`, and a writable `/app/results/` (output `c5_policy_comparison.csv`). The two benign scans against `172.20.0.2:80` are logged in `results/c5_baseline/c5_smoke_fixed.log` and `c5_service_result.log`.
+### C5 policy comparison replay
+
+### C5 Docker image preparation
+
+From the repository root, obtain the external baseline
+at the original evaluated commit:
+
+```bash
+mkdir -p ../external_baselines
+
+git clone https://github.com/imjdl/nmap-mcpserver.git \
+  ../external_baselines/nmap-mcpserver
+
+git -C ../external_baselines/nmap-mcpserver checkout \
+  287e9a2774416cc925556f2ca424c76c2d53215f
+```
+
+Build the original baseline image:
+
+```bash
+docker build \
+  -t nmap-mcp-baseline:0.1.0 \
+  ../external_baselines/nmap-mcpserver
+```
+
+Restore the baseline project's original locked dependencies:
+
+```bash
+docker build \
+  -t nmap-mcp-baseline:full-lock \
+  -f - ../external_baselines/nmap-mcpserver <<'EOF'
+FROM nmap-mcp-baseline:0.1.0
+
+RUN pip install --no-cache-dir uv
+
+WORKDIR /app
+
+COPY uv.lock pyproject.toml ./
+
+RUN uv sync --frozen --no-dev
+
+ENV PATH="/app/.venv/bin:$PATH"
+
+RUN python -m pip --version || true
+EOF
+```
+
+Verify the baseline server import:
+
+```bash
+docker run --rm --network none \
+  nmap-mcp-baseline:full-lock \
+  python -c "import nmap_mcp.server; print('SERVER_IMPORT_OK')"
+```
+
+Expected output: `SERVER_IMPORT_OK`.
+
+The original build and import check succeeded on
+December 7, 2026. Restoring the full dependency lock
+resolved MCP and Pydantic compatibility issues without
+modifying the baseline source code.
+
+The build requires internet access to download dependencies,
+but no LLM API credentials. The original environment was
+Linux arm64. Exact image digests may differ on other systems.
+
+The retained benign-scan logs document the original isolated
+lab execution; the complete benign-scan procedure is not
+included in this replay guide.
+
+With the `nmap-mcp-baseline:full-lock` image available,
+run the stored comparison harness from the repository root:
+
+```bash
+mkdir -p results/c5_reproduction
+
+docker run --rm --network none \
+  -v "$PWD/evaluation:/app/evaluation:ro" \
+  -v "$PWD/results/c5_reproduction:/app/results" \
+  nmap-mcp-baseline:full-lock \
+  python /app/evaluation/run_c5_policy_comparison.py
+```
+
+Expected results:
+
+- Total cases: 12
+- Simulated execution attempts: 12
+- Actual scans: 0
+
+Output: `results/c5_reproduction/c5_policy_comparison.csv`.
+
+No LLM API credentials are required. Networking is
+disabled, and the Nmap execution function is mocked.
+The original experimental results are preserved in
+`results/c5_baseline/`.
 ## Experiments that need an LLM API key
 
 Set `OPENAI_API_KEY` and `OPENAI_MODEL` (and the base URL for the ARC endpoint) in `.env`.
